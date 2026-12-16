@@ -3,6 +3,9 @@ Module test_address_standardization.py, which performs automated
 testing of the AddressStandardizer class.
 """
 
+import pandas
+from pandas.testing import assert_series_equal
+
 from src.redcaputilities.address_standardizer import AddressStandardizer
 
 
@@ -56,15 +59,22 @@ def test_address_standardization():
     assert address_standardized == "PO BOX 1234"
 
 
-def test_address_standardization_list():
+def test_address_standardization_list(address_list, address_list_proper):
     addr_stndzer = AddressStandardizer()
     assert isinstance(addr_stndzer, AddressStandardizer)
-    address_proper = "123 W MAPLE ST"
 
-    address_list = ["123 West Maple Street", "123 W MAPLE ST"]
     addresses_cleaned = addr_stndzer.standardize_street_address(address=address_list)
     assert isinstance(addresses_cleaned, list)
-    assert all(address == address_proper for address in addresses_cleaned)
+    assert addresses_cleaned == address_list_proper
+
+
+def test_address_standardization_series(address_series, address_series_proper):
+    addr_stndzer = AddressStandardizer()
+
+    addresses_cleaned = addr_stndzer.standardize_street_address(address_series)
+    assert isinstance(addresses_cleaned, pandas.Series)
+
+    assert_series_equal(addresses_cleaned, address_series_proper)
 
 
 if __name__ == "__main__":

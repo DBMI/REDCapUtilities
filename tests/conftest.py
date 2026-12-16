@@ -6,6 +6,26 @@ import pandas
 import pytest
 
 
+@pytest.fixture(name="address_list")
+def sample_list() -> list[str]:
+    return ["123 Maple Street", "234 Berry Boulevard", "P.O. Box 345"]
+
+
+@pytest.fixture(name="address_list_proper")
+def sample_list_proper() -> list[str]:
+    return ["123 MAPLE ST", "234 BERRY BLVD", "PO BOX 345"]
+
+
+@pytest.fixture(name="address_series")
+def sample_series() -> pandas.Series:
+    return pandas.Series(["123 Maple Street", "234 Berry Boulevard", "P.O. Box 345"])
+
+
+@pytest.fixture(name="address_series_proper")
+def sample_series_proper() -> pandas.Series:
+    return pandas.Series(["123 MAPLE ST", "234 BERRY BLVD", "PO BOX 345"])
+
+
 @pytest.fixture(name="dataframe")
 def fixture_dataframe() -> pandas.DataFrame:
     df = pandas.DataFrame(
